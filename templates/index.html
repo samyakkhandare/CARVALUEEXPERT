@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🚗 CarValueXpert - Smart Car Price Predictor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌈 Global Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* 🌟 Hero Section */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 70px;
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+      color: white;
+      border-radius: 0 0 50% 50% / 10%;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 {
+      font-size: 3.5em;
+      font-weight: 700;
+      text-shadow: 2px 2px 20px rgba(0,0,0,0.3);
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #00c6ff; }
+      to { text-shadow: 0 0 20px #00c6ff, 0 0 40px #0072ff; }
+    }
+
+    .hero p {
+      font-size: 1.2em;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    /* 💫 Buttons */
+    .btn-style {
+      margin: 10px;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-style:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+    }
+
+    .btn-success {
+      background: linear-gradient(45deg, #00ff87, #60efff);
+      border: none;
+      color: black;
+    }
+
+    .btn-outline-light {
+      border: 2px solid white;
+      color: white;
+    }
+
+    /* 🧠 API Box */
+    .api-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 900px;
+      margin: 50px auto;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 25px rgba(255,255,255,0.1);
+    }
+
+    /* 🚘 Car Cards */
+    .car-card {
+      background: linear-gradient(180deg, #ffffff, #f4f4f4);
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 30px;
+      transition: all 0.4s ease;
+      color: #333;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .car-card img {
+      width: 100%;
+      height: 200px;
+      border-radius: 15px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .car-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* 🔆 Marquee */
+    marquee {
+      background: linear-gradient(90deg, #ffcc00, #ff9966);
+      color: #000;
+      font-weight: 600;
+      padding: 10px;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    /* 🔻 Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #ddd;
+      font-size: 0.9em;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(5px);
+      margin-top: 50px;
+      border-top: 1px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔆 Marquee -->
+  <marquee behavior="scroll" direction="left">🚗 Welcome to <b>CarValueXpert</b> – India’s Smart Car Price Predictor! 💰 Predict your car’s resale value instantly using Machine Learning 🚀</marquee>
+
+  <!-- 🌟 Hero Section -->
+  <div class="hero">
+    <h1>CarValueXpert</h1>
+    <p>Accurate, Fast & Intelligent Car Resale Value Prediction</p>
+    <div>
+      <a href="/predict" class="btn btn-success btn-style">🔍 Start Prediction</a>
+      <a href="/admin/register" class="btn btn-outline-light btn-style">📝 Admin Register</a>
+      <a href="/admin/login" class="btn btn-outline-light btn-style">🔐 Admin Login</a>
+    </div>
+  </div>
+
+  <!-- 🧠 API Information -->
+  <div class="api-box">
+    <h3>🧠 Powered by AI</h3>
+    <p>
+      Our platform uses advanced <b>XGBoost Regression</b> models trained on <b>real Indian car market data</b>.
+      Input key features such as <b>brand, model, year, mileage, engine size, and fuel type</b> to get precise resale value predictions.
+    </p>
+  </div>
+
+  <!-- 🚘 Car Cards Section -->
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+
+      <div class="col-md-4">
+        <div class="car-card text-center">
+          <img src="{{ url_for('static', filename='images/kia_sonet.jpg') }}" alt="Kia Sonet">
+          <h5 class="mt-3 fw-bold">Kia Sonet</h5>
+          <p>Diesel | Automatic | 20 km/l</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="car-card text-center">
+          <img src="{{ url_for('static', filename='images/hyundai_i20.jpg') }}" alt="Hyundai i20">
+          <h5 class="mt-3 fw-bold">Hyundai i20</h5>
+          <p>Diesel | Manual | 25 km/l</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="car-card text-center">
+          <img src="{{ url_for('static', filename='images/honda_amaze.jpg') }}" alt="Honda Amaze">
+          <h5 class="mt-3 fw-bold">Honda Amaze</h5>
+          <p>Petrol | Automatic | 18 km/l</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 🔻 Footer -->
+  <footer>
+    <p>Made with ❤️ by <b>CarValueXpert Team</b> | 2025</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🔮 Price Prediction - CarValueXpert</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* 🌌 Background and Font */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(120deg, #1a2a6c, #b21f1f, #fdbb2d);
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease infinite;
+      color: #fff;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 🚗 Marquee */
+    marquee {
+      width: 100%;
+      background: linear-gradient(90deg, #ffe259, #ffa751);
+      color: #111;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 18px;
+      border-radius: 10px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+    }
+
+    /* 💎 Card Container */
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 25px;
+      padding: 40px 35px;
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 🖼️ Car Image */
+    img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+      transition: transform 0.4s ease;
+    }
+
+    img:hover {
+      transform: scale(1.03);
+    }
+
+    /* 💰 Price Text */
+    .price {
+      font-size: 40px;
+      color: #00ff87;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px rgba(0,255,135,0.5);
+      animation: glowText 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glowText {
+      from { text-shadow: 0 0 10px #00ff87, 0 0 20px #00ff87; }
+      to { text-shadow: 0 0 20px #00ff87, 0 0 40px #00ff87; }
+    }
+
+    /* 🔘 Buttons */
+    .button {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 30px;
+      background: linear-gradient(45deg, #00c6ff, #0072ff);
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 15px rgba(0, 114, 255, 0.4);
+    }
+
+    .button:hover {
+      transform: scale(1.07);
+      box-shadow: 0 0 25px rgba(0, 204, 255, 0.8);
+    }
+
+    /* 📊 Chart */
+    canvas {
+      margin-top: 35px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    /* ⚙️ Footer */
+    footer {
+      margin-top: 50px;
+      color: #eee;
+      font-size: 15px;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    footer b {
+      color: #00c6ff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🟡 Marquee -->
+  <marquee>🚘 Your Car’s Predicted Resale Value is Ready! | Powered by CarValueXpert ML Engine 🔮 | Compare & Explore Market Insights 🧠</marquee>
+
+  <!-- 🔮 Main Card -->
+  <div class="card">
+    <h2>🚗 {{ car.Brand }} {{ car.Model }} ({{ car.Year }})</h2>
+
+    <!-- ✅ Image -->
+    <img src="{{ url_for('static', filename='images/' ~ car.Brand|lower ~ '_' ~ car.Model|lower ~ '.jpg') }}"
+         alt="Car Image"
+         onerror="this.onerror=null; this.src='{{ url_for('static', filename='images/default.jpg') }}';">
+
+    <!-- 💰 Prediction -->
+    <p class="price">💰 Estimated Price: ₹{{ "{:,.0f}".format(prediction) }}</p>
+
+    <!-- 🔗 Buttons -->
+    <a class="button" href="https://www.cardekho.com/used-cars+in+all+cities/{{ car.Brand }}-{{ car.Model }}" target="_blank">
+      🔗 Compare on CarDekho
+    </a>
+    <a class="button" href="/">🔁 Try Another Car</a>
+
+    <!-- 📊 Price Chart -->
+    <canvas id="priceChart" width="400" height="200"></canvas>
+  </div>
+
+  <footer>
+    © 2025 <b>CarValueXpert</b> | All rights reserved 🚀
+  </footer>
+
+  <!-- 📈 ChartJS -->
+  <script>
+    const ctx = document.getElementById('priceChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Predicted Price', 'Market Avg'],
+        datasets: [{
+          label: '₹ Value',
+          data: [{{ prediction }}, {{ market_avg }}],
+          backgroundColor: [
+            'rgba(0,255,135,0.8)',
+            'rgba(0,114,255,0.8)'
+          ],
+          borderRadius: 10,
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        animation: {
+          duration: 1500,
+          easing: 'easeOutElastic'
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            ticks: {
+              color: '#fff',
+              callback: value => '₹' + value.toLocaleString()
+            },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          x: {
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
